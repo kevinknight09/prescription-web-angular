@@ -1,0 +1,39 @@
+<div class="container">
+  <h1>{{ title() }}</h1>
+
+  <div class="section">
+    <label for="fileInput" class="file-label">📸 Capture Prescription Image</label>
+    <input type="file" id="fileInput" accept="image/*" (change)="onFileSelected($event)" />
+  </div>
+
+  <div class="section" *ngIf="imageBase64 && !analysisResult">
+    <button (click)="analyzePrescription()" [disabled]="loading">Analyze</button>
+  </div>
+
+  <div class="section" *ngIf="loading">
+    <p class="loading">⏳ Processing...</p>
+  </div>
+
+  <div class="section" *ngIf="errorMessage">
+    <p class="error">❗ {{ errorMessage }}</p>
+  </div>
+
+  <div class="section" *ngIf="analysisResult">
+    <h2>📄 Extracted Text</h2>
+    <pre class="result-box">{{ analysisResult }}</pre>
+    <label for="langSelect">Translate to:</label>
+    <select id="langSelect" [(ngModel)]="targetLanguage">
+      <option value="es">Spanish</option>
+      <option value="fr">French</option>
+      <option value="de">German</option>
+      <option value="hi">Hindi</option>
+      <option value="zh">Chinese</option>
+    </select>
+    <button (click)="translate()" [disabled]="loading">Translate</button>
+  </div>
+
+  <div class="section" *ngIf="translatedResult">
+    <h2>🔤 Translated Text</h2>
+    <pre class="result-box">{{ translatedResult }}</pre>
+  </div>
+</div>

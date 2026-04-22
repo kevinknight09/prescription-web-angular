@@ -1,0 +1,91 @@
+/* Premium dark‑mode friendly styling */
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  color: #e0e0e0;
+  background: linear-gradient(135deg, #1e1e2f, #2a2a3f);
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: #ff41f8;
+}
+
+.section {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.file-label {
+  cursor: pointer;
+  background: var(--red-to-pink-to-purple-horizontal-gradient, linear-gradient(90deg, #ff4141, #ff41f8, #41c5ff));
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.file-label:hover {
+  transform: scale(1.05);
+}
+
+input[type="file"] {
+  display: none;
+}
+
+button {
+  background: var(--bright-blue, #512bd4);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-weight: 500;
+}
+button:hover { background: #6a3ee0; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+select {
+  margin-left: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  border: 1px solid #555;
+  background: #222;
+  color: #e0e0e0;
+}
+
+.result-box {
+  background: rgba(0,0,0,0.2);
+  padding: 1rem;
+  border-radius: 0.6rem;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #fff;
+}
+
+.loading {
+  font-style: italic;
+  color: #ffdd57;
+}
+
+.error {
+  color: #ff4d4d;
+  font-weight: 600;
+}
