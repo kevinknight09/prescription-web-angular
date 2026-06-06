@@ -42,3 +42,11 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Large 3D Models (Prevents GitHub from rejecting commits > 100MB)
+*.glb
+*.gltf
+public/assets/models/
+
+# Local Test Documents
+documents/

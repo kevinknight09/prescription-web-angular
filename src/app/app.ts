@@ -3,69 +3,47 @@ import { ApiService } from './api.service';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { firstValueFrom } from 'rxjs';
+import { ScanAnalysisResult } from './models/scan-analysis-result.model';
+import { Viewer } from './viewer/viewer';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, HttpClientModule, FormsModule],
+  imports: [CommonModule, HttpClientModule, FormsModule, Viewer],
   providers: [],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
 export class App {
-  // UI state
-  protected readonly title = signal('Prescription AI – Web');
-  imageBase64: string = '';
-  analysisResult: string = '';
-  translatedResult: string = '';
-  targetLanguage: string = 'es'; // default Spanish
-  loading: boolean = false;
-  errorMessage: string = '';
+  // UI state using Angular Signals (guarantees UI updates)
+  protected readonly title = signal('Lesion 3D Analyzer');
+  public lesionData = signal<ScanAnalysisResult | undefined>(undefined);
+  public isLoading = signal(false);
+  public errorMessage = signal('');
 
-  constructor(private api: ApiService) {}
+  constructor(private apiService: ApiService) {}
 
-  // Called when a file is selected via the <input type="file">
-  async onFileSelected(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
-    const file = input.files[0];
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const result = reader.result as string;
-      // Strip data URL prefix if present
-      this.imageBase64 = result.replace(/^data:.*;base64,/, '');
-      await this.analyzePrescription();
-    };
-    reader.readAsDataURL(file);
-  }
+  public onFileSelected(event: any): void {
+    const file: File = event.target.files[0];
+    if (!file) return;
 
-  async analyzePrescription() {
-    if (!this.imageBase64) return;
-    this.loading = true;
-    this.errorMessage = '';
-    try {
-      const resp = await firstValueFrom(this.api.analyze(this.imageBase64));
-      this.analysisResult = resp.Text;
-      this.translatedResult = '';
-    } catch (e: any) {
-      this.errorMessage = e.message ?? 'Failed to analyze prescription';
-    } finally {
-      this.loading = false;
-    }
-  }
+    this.isLoading.set(true);
+    this.errorMessage.set('');
+    
+    // Clear previous results
+    this.lesionData.set(undefined);
 
-  async translate() {
-    if (!this.analysisResult) return;
-    this.loading = true;
-    this.errorMessage = '';
-    try {
-      const resp = await firstValueFrom(this.api.translate(this.analysisResult, this.targetLanguage));
-      this.translatedResult = resp?.TranslatedText ?? '';
-    } catch (e: any) {
-      this.errorMessage = e.message ?? 'Translation failed';
-    } finally {
-      this.loading = false;
-    }
+    this.apiService.uploadDocument(file).subscribe({
+      next: (result) => {
+        // Update signals, which instantly triggers the UI to refresh
+        this.lesionData.set(result);
+        this.isLoading.set(false);
+      },
+      error: (err) => {
+        this.errorMessage.set('Failed to analyze document. Is the C# backend running?');
+        this.isLoading.set(false);
+        console.error(err);
+      }
+    });
   }
 }
