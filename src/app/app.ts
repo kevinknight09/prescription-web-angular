@@ -16,12 +16,12 @@ import { Viewer } from './viewer/viewer';
 })
 export class App {
   // UI state using Angular Signals (guarantees UI updates)
-  protected readonly title = signal('Lesion 3D Analyzer');
+  protected readonly title = signal('Lesion 3D Visualizer');
   public lesionData = signal<ScanAnalysisResult | undefined>(undefined);
   public isLoading = signal(false);
   public errorMessage = signal('');
 
-  constructor(private apiService: ApiService) {}
+  constructor(private apiService: ApiService) { }
 
   public onFileSelected(event: any): void {
     const file: File = event.target.files[0];
@@ -29,7 +29,7 @@ export class App {
 
     this.isLoading.set(true);
     this.errorMessage.set('');
-    
+
     // Clear previous results
     this.lesionData.set(undefined);
 
